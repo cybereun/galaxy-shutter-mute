@@ -523,6 +523,129 @@
       color: #0f8a5f;
       margin-top: 1px;
     }
+    .app-tabbar {
+      margin-top: 9px;
+      background: #ffffff;
+      border: 1px solid #e4e8f0;
+      border-radius: 12px;
+      padding: 3px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+    .app-tab-btn {
+      height: 29px;
+      border-radius: 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #5e6675;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+    .app-tab-btn.active {
+      background: #1a73e8;
+      color: #ffffff;
+    }
+    .setup-steps-mini {
+      margin-top: 8px;
+      font-size: 9.8px;
+      line-height: 1.5;
+      color: #1e293b;
+      text-align: left;
+    }
+    .mini-input-row {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .mini-input {
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid #d5dce8;
+      background: #f8fafc;
+      padding: 0 8px;
+      font-size: 9.8px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+    }
+    /* Wireless Debugging Notification Scene */
+    .wd-view {
+      height: 100%;
+      background: #eef2f7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      position: relative;
+    }
+    .wd-notif {
+      background: #ffffff;
+      border: 1.5px solid rgba(26, 115, 232, 0.35);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(17, 24, 39, 0.14);
+    }
+    .wd-notif-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: #1a73e8;
+    }
+    .wd-notif-title {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .wd-reply-row {
+      margin-top: 9px;
+      display: flex;
+      gap: 6px;
+    }
+    .wd-code-box {
+      flex: 1;
+      height: 32px;
+      border-radius: 9px;
+      border: 1.5px solid #1a73e8;
+      background: #f5f9ff;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1a73e8;
+      letter-spacing: 0.14em;
+    }
+    .wd-send-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: #1a73e8;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .wd-dialog-card {
+      background: #ffffff;
+      border: 1px solid #dde4ef;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+    }
+    .wd-big-code {
+      margin-top: 8px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: #111827;
+    }
 
     /* Bottom Sheet Replica inside Settings Phone */
     .app-dim {
@@ -1363,7 +1486,7 @@
           </svg>
         </span>
         <span>셔터음 무음</span>
-        <span class="brand-ver" data-version-badge>v2.2.0</span>
+        <span class="brand-ver" data-version-badge>v3.0.0</span>
       </a>
 
       <div class="nav-links">
@@ -1439,27 +1562,56 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14,12.94c0.04,-0.31 0.06,-0.63 0.06,-0.94s-0.02,-0.63 -0.06,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z"/></svg>
                 </button>
               </div>
-              <div class="app-sub">버튼 한 번으로 갤럭시 기본 카메라 무음 촬영</div>
-              <div class="app-device-pill">SM-S928N · Galaxy S24 Ultra</div>
-
-              <div class="app-card hero-c">
-                <div class="app-icon-circle" id="heroIconCircle">
-                  <svg id="heroCamSvg" width="26" height="26" viewBox="0 0 24 24" fill="#0F8A5F"><path d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></svg>
-                </div>
-                <div class="app-status-pill muted" id="heroStatusPill">모든 앱 무음 적용됨</div>
-                <div class="app-hero-title" id="heroTitle">카메라 셔터음 무음 작동 중</div>
-                <div class="app-hero-desc" id="heroDesc">기본 카메라뿐 아니라 카카오톡·인스타그램·QR 스캔까지 자동 무음 처리되고 닫으면 원래 소리로 복원됩니다.</div>
-                <button class="app-btn-main restore" id="heroToggleBtn">해제 (셔터음 다시 켜기)</button>
-                <div class="app-btn-outline">기본 카메라 열어 바로 테스트</div>
+              <div class="app-tabbar">
+                <button class="app-tab-btn" id="heroTabSetup">1. 초기 설정 ✓</button>
+                <button class="app-tab-btn active" id="heroTabMain">2. 셔터음 무음</button>
               </div>
 
-              <div class="app-card">
-                <div class="app-row">
-                  <div>
-                    <div class="app-row-title">카카오톡 · 다른 앱 카메라 포함</div>
-                    <div class="app-row-sub">카톡·인스타·QR 등 모든 앱 자동 무음</div>
+              <!-- Hero Tab 1 Preview -->
+              <div id="heroPanelSetup" style="display:none;">
+                <div class="app-card">
+                  <div class="app-status-pill muted">✓ 초기 설정 완료</div>
+                  <div class="app-hero-title" style="text-align:left;font-size:13px;">PC 없이 10초 만에 강제 셔터음 해제</div>
+                  <div class="setup-steps-mini">
+                    1. '무선 디버깅 열기' 버튼 클릭<br />
+                    2. '페어링 코드로 기기 페어링' 선택<br />
+                    3. 상단 알림에 6자리 숫자만 입력하면 끝!
                   </div>
-                  <button class="app-switch on" id="heroKakaoSwitch" aria-label="카카오톡 포함 토글"></button>
+                  <button class="app-btn-main apply" id="heroJumpToMainBtn" style="height:36px;font-size:11.5px;">무선 디버깅 열기 &amp; 자동 대기</button>
+                  <div class="app-btn-outline" style="height:30px;font-size:10px;">이미 페어링됨 · 바로 잠금 해제 실행</div>
+                </div>
+                <div class="app-card">
+                  <div class="app-row-title">직접 코드 입력 (분할 화면용)</div>
+                  <div class="mini-input-row">
+                    <div class="mini-input">포트: 38412</div>
+                    <div class="mini-input">코드: 6자리</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hero Tab 2 Preview -->
+              <div id="heroPanelMain">
+                <div class="app-device-pill">SM-S928N · Galaxy S24 / S25 / S26+</div>
+
+                <div class="app-card hero-c">
+                  <div class="app-icon-circle" id="heroIconCircle">
+                    <svg id="heroCamSvg" width="26" height="26" viewBox="0 0 24 24" fill="#0F8A5F"><path d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></svg>
+                  </div>
+                  <div class="app-status-pill muted" id="heroStatusPill">모든 앱 무음 적용됨</div>
+                  <div class="app-hero-title" id="heroTitle">카메라 셔터음 무음 작동 중</div>
+                  <div class="app-hero-desc" id="heroDesc">기본 카메라뿐 아니라 카카오톡·인스타그램·QR 스캔까지 자동 무음 처리되고 닫으면 원래 소리로 복원됩니다.</div>
+                  <button class="app-btn-main restore" id="heroToggleBtn">해제 (셔터음 다시 켜기)</button>
+                  <div class="app-btn-outline">기본 카메라 열어 바로 테스트</div>
+                </div>
+
+                <div class="app-card">
+                  <div class="app-row">
+                    <div>
+                      <div class="app-row-title">카카오톡 · 다른 앱 카메라 포함</div>
+                      <div class="app-row-sub">카톡·인스타·QR 등 모든 앱 자동 무음</div>
+                    </div>
+                    <button class="app-switch on" id="heroKakaoSwitch" aria-label="카카오톡 포함 토글"></button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1520,12 +1672,12 @@
         </div>
 
         <div class="compare-card new">
-          <div class="compare-badge">셔터음 무음 앱</div>
-          <h3>버튼 딱 한 번이면 모든 촬영이 무음</h3>
+          <div class="compare-badge">셔터음 무음 v3.0.0 올인원</div>
+          <h3>PC 없이, 이 앱 하나로 10초 만에 끝</h3>
           <ul class="compare-list">
-            <li><span class="ic-ok">✓</span> 앱을 열고 <strong>'적용 (셔터음 끄기)' 버튼 한 번</strong> 클릭으로 완료</li>
-            <li><span class="ic-ok">✓</span> 별도 보조 앱, 페어링, 복잡한 터미널 명령어 전혀 불필요</li>
-            <li><span class="ic-ok">✓</span> <strong>삼성 기본 카메라 + 카카오톡 · 인스타 · QR 스캔</strong>까지 자동 감지</li>
+            <li><span class="ic-ok">✓</span> <strong>PC · 터미널 · 보조 앱(Shizuku) 전혀 불필요</strong> — 앱 내장 무선 연동</li>
+            <li><span class="ic-ok">✓</span> <strong>[1. 초기 설정] 탭</strong>에서 알림창 6자리 숫자만 입력하면 최초 1회 자동 완료</li>
+            <li><span class="ic-ok">✓</span> <strong>[2. 셔터음 무음] 탭</strong> 버튼 한 번으로 <strong>기본 카메라 + 카카오톡</strong> 모두 무음</li>
             <li><span class="ic-ok">✓</span> 카메라를 닫는 순간 <strong>원래 벨소리 모드로 자동 복원</strong></li>
           </ul>
         </div>
@@ -1565,7 +1717,7 @@
                 <div class="phone-notch"><div class="phone-camera-hole"></div></div>
                 <div class="demo-screen-viewport">
 
-                  <!-- Scene 1: Tap Apply -->
+                  <!-- Scene 1: Tab 1 Initial Setup -->
                   <div class="demo-scene active" data-scene="0">
                     <div class="app-ui">
                       <div class="app-header">
@@ -1574,64 +1726,62 @@
                         </div>
                         <div class="app-title-wrap">
                           <span class="app-title">셔터음 무음</span>
-                          <span class="app-ver" data-version-text>v2.2.0</span>
+                          <span class="app-ver" data-version-text>v3.0.0</span>
                         </div>
                       </div>
-                      <div class="app-card hero-c" style="margin-top:14px;">
-                        <div class="app-icon-circle">
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="#C7620A"><path d="M9,2L7.17,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2h-3.17L15,2H9zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5s5,2.24 5,5S14.76,17 12,17zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3s3,-1.34 3,-3S13.66,9 12,9z"/></svg>
-                        </div>
-                        <div class="app-status-pill off">무음 꺼짐</div>
-                        <div class="app-hero-title">셔터음 무음이 꺼져 있습니다</div>
-                        <div class="app-hero-desc">아래 적용 버튼을 딱 한 번만 누르면 바로 켜집니다.</div>
-                        <div class="tap-hotspot">
-                          <span class="tap-ring"></span>
-                          <button class="app-btn-main apply" id="demoApplyBtn">👆 적용 (셔터음 끄기)</button>
-                        </div>
+                      <div class="app-tabbar">
+                        <div class="app-tab-btn active">1. 초기 설정</div>
+                        <div class="app-tab-btn">2. 셔터음 무음</div>
                       </div>
                       <div class="app-card">
-                        <div class="app-row">
-                          <div>
-                            <div class="app-row-title">카카오톡 · 다른 앱 카메라 포함</div>
-                            <div class="app-row-sub">기본 활성화 · 모든 앱 자동 감지</div>
-                          </div>
-                          <div class="app-switch on"></div>
+                        <div class="app-status-pill off">최초 1회 필요</div>
+                        <div class="app-hero-title" style="text-align:left;font-size:13.5px;">PC 없이 10초 만에 강제 셔터음 해제</div>
+                        <div class="setup-steps-mini">
+                          1. 아래 '무선 디버깅 열기' 클릭<br />
+                          2. '페어링 코드로 기기 페어링' 선택<br />
+                          3. 상단 알림에 6자리 숫자만 입력하면 완료!
                         </div>
+                        <div class="tap-hotspot">
+                          <span class="tap-ring"></span>
+                          <button class="app-btn-main apply" id="demoApplyBtn">👆 무선 디버깅 열기 &amp; 자동 대기</button>
+                        </div>
+                        <div class="app-btn-outline" style="height:30px;font-size:10px;">이미 페어링됨 · 바로 잠금 해제</div>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Scene 2: Active Confirmed -->
+                  <!-- Scene 2: Notification 6-digit Pairing Auto-Unlock -->
                   <div class="demo-scene" data-scene="1">
-                    <div class="app-ui">
-                      <div class="app-header">
-                        <div class="app-mini-icon">
-                          <svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/><path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E"/><g transform="translate(28.8,28.8) scale(2.1)"><path fill="#FFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></g></svg>
+                    <div class="wd-view">
+                      <div class="wd-notif">
+                        <div class="wd-notif-head">
+                          <span>🔇 셔터음 무음 · 자동 감지됨</span>
+                          <span>포트 38412</span>
                         </div>
-                        <div class="app-title-wrap">
-                          <span class="app-title">셔터음 무음</span>
-                          <span class="app-ver" data-version-text>v2.2.0</span>
+                        <div class="wd-notif-title">페어링 준비 완료! 6자리 코드를 입력하세요</div>
+                        <div class="wd-reply-row">
+                          <div class="wd-code-box">482916</div>
+                          <button class="wd-send-btn" id="demoSendCodeBtn">전송</button>
                         </div>
                       </div>
-                      <div class="app-card hero-c" style="margin-top:14px;border-color:rgba(13,148,104,0.35);">
-                        <div class="app-icon-circle" style="background:#e3f6ee;">
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="#0F8A5F"><path d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></svg>
-                        </div>
-                        <div class="app-status-pill muted">모든 앱 무음 적용됨</div>
-                        <div class="app-hero-title">카메라 셔터음 무음 작동 중</div>
-                        <div class="app-hero-desc">이제 앱을 닫고 평소처럼 사용하셔도 됩니다.</div>
-                        <button class="app-btn-main restore" onclick="goToScene(2)">기본 카메라 테스트 →</button>
+
+                      <div class="wd-dialog-card">
+                        <div style="font-size:11px;font-weight:700;color:#64748b;">Wi-Fi 페어링 코드</div>
+                        <div class="wd-big-code">482916</div>
+                        <div style="margin-top:6px;font-size:10px;color:#64748b;">IP 주소 및 포트: 192.168.0.15:38412</div>
+                        <div style="margin-top:10px;font-size:10.5px;font-weight:700;color:#0d9468;" id="demoPairStatus">👆 위 알림창의 [전송]을 눌러 체험해 보세요</div>
                       </div>
-                      <div class="floating-toast">✓ 적용 완료! 이제 카메라 촬영 시 소리가 나지 않습니다.</div>
+
+                      <div class="floating-toast" style="position:static;">분할화면 불필요! 포트 자동 감지 → 6자리만 입력</div>
                     </div>
                   </div>
 
-                  <!-- Scene 3: Native Camera Silent Shoot -->
+                  <!-- Scene 3: Tab 2 Auto-Switch + Native Camera Silent Shoot -->
                   <div class="demo-scene" data-scene="2">
                     <div class="cam-view">
                       <div class="cam-flash" id="camFlash"></div>
                       <div class="cam-banner">
-                        <span>🔇 자동 무음 작동 중</span>
+                        <span>✓ 2번 탭 자동 전환 · 0 dB 무음</span>
                         <span>삼성 기본 카메라</span>
                       </div>
                       <div class="cam-subject">
@@ -1683,24 +1833,24 @@
             <button class="guide-step-card active" data-step="0">
               <div class="step-num">1</div>
               <div>
-                <div class="step-title">앱 열고 '적용' 버튼 딱 한 번 클릭</div>
-                <div class="step-desc">복잡한 메뉴나 영문 명령어를 찾을 필요가 없습니다. 화면 한가운데 파란색 <strong>적용 버튼</strong>만 한 번 누르세요.</div>
+                <div class="step-title">[1. 초기 설정] 탭에서 무선 디버깅 열기 클릭</div>
+                <div class="step-desc">PC나 보조 앱(Shizuku) 없이 이 앱 안에서 바로 시작합니다. 파란색 <strong>무선 디버깅 열기 &amp; 자동 대기</strong> 버튼만 누르세요.</div>
               </div>
             </button>
 
             <button class="guide-step-card" data-step="1">
               <div class="step-num">2</div>
               <div>
-                <div class="step-title">즉시 활성화 완료 — 앱을 닫아도 계속 유지</div>
-                <div class="step-desc">'모든 앱 무음 적용됨' 초록 배지가 뜨면 끝! 평소처럼 휴대폰을 <strong>벨소리 모드</strong>로 두셔도 됩니다.</div>
+                <div class="step-title">상단 알림창에 6자리 숫자만 입력 → 자동 완료!</div>
+                <div class="step-desc">페어링 포트를 앱이 자동 감지해 상단 알림을 띄워줍니다. 분할화면 없이 <strong>6자리 코드만 입력 후 전송</strong>하면 잠금 해제와 권한 설정이 끝납니다.</div>
               </div>
             </button>
 
             <button class="guide-step-card" data-step="2">
               <div class="step-num">3</div>
               <div>
-                <div class="step-title">기본 카메라에서 0 dB 완전 무음 촬영</div>
-                <div class="step-desc">삼성 기본 카메라를 여는 순간 자동으로 무음이 적용됩니다. 왼쪽 <strong>파란 셔터 버튼</strong>을 직접 눌러 체험해 보세요.</div>
+                <div class="step-title">[2. 셔터음 무음] 탭 자동 전환 · 기본 카메라 0 dB 촬영</div>
+                <div class="step-desc">재부팅해도 설정이 유지되며, 앞으로는 <strong>2번 탭 버튼 한 번</strong>으로 삼성 기본 카메라를 완전 무음으로 촬영할 수 있습니다.</div>
               </div>
             </button>
 
@@ -1729,7 +1879,7 @@
               <button class="ctrl-btn ghost" id="prevStepBtn">← 이전</button>
               <button class="ctrl-btn ghost" id="nextStepBtn">다음 →</button>
             </div>
-            <div class="caption-bar" id="videoCaption">① 복잡한 명령어나 페어링 없이 파란색 '적용' 버튼을 딱 한 번만 눌러주세요.</div>
+            <div class="caption-bar" id="videoCaption">① PC·보조 앱 없이 [1. 초기 설정] 탭에서 '무선 디버깅 열기' 버튼을 눌러주세요.</div>
           </div>
         </div>
       </div>
@@ -1746,7 +1896,7 @@
       </div>
 
       <div class="gallery-grid">
-        <!-- Screen 1: Apply Ready -->
+        <!-- Screen 1: Tab 1 Initial Setup (1. 초기 설정) -->
         <div class="gallery-item">
           <div class="phone-frame compact">
             <div class="phone-screen">
@@ -1754,29 +1904,40 @@
               <div class="app-ui">
                 <div class="app-header">
                   <div class="app-mini-icon"><svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/><path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E"/><g transform="translate(28.8,28.8) scale(2.1)"><path fill="#FFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></g></svg></div>
-                  <div class="app-title-wrap"><span class="app-title">셔터음 무음</span><span class="app-ver" data-version-text>v2.2.0</span></div>
+                  <div class="app-title-wrap"><span class="app-title">셔터음 무음</span><span class="app-ver" data-version-text>v3.0.0</span></div>
                 </div>
-                <div class="app-card hero-c">
-                  <div class="app-icon-circle"><svg width="24" height="24" viewBox="0 0 24 24" fill="#C7620A"><path d="M9,2L7.17,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2h-3.17L15,2H9zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5s5,2.24 5,5S14.76,17 12,17zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3s3,-1.34 3,-3S13.66,9 12,9z"/></svg></div>
-                  <div class="app-status-pill off">무음 꺼짐</div>
-                  <div class="app-hero-title">셔터음 무음이 꺼져 있습니다</div>
-                  <div class="app-hero-desc">아래 '적용' 버튼을 한 번 누르면 기본 카메라 및 카카오톡 촬영 시 소리가 나지 않습니다.</div>
-                  <div class="app-btn-main apply">적용 (셔터음 끄기)</div>
+                <div class="app-tabbar">
+                  <div class="app-tab-btn active">1. 초기 설정</div>
+                  <div class="app-tab-btn">2. 셔터음 무음</div>
                 </div>
                 <div class="app-card">
-                  <div class="app-kv-label">시스템 강제 셔터음 상태</div>
-                  <div class="app-kv-val">해제 완료 (정상)</div>
+                  <div class="app-status-pill off">최초 1회 필요</div>
+                  <div class="app-hero-title" style="text-align:left;font-size:13px;">PC 없이 10초 만에 강제 셔터음 해제</div>
+                  <div class="setup-steps-mini">
+                    1. '무선 디버깅 열기' 클릭<br />
+                    2. '페어링 코드로 기기 페어링' 선택<br />
+                    3. 상단 알림에 6자리 숫자만 입력!
+                  </div>
+                  <div class="app-btn-main apply" style="height:36px;font-size:11px;">무선 디버깅 열기 &amp; 자동 대기</div>
+                  <div class="app-btn-outline" style="height:30px;font-size:10px;">이미 페어링됨 · 바로 잠금 해제</div>
+                </div>
+                <div class="app-card">
+                  <div class="app-row-title">직접 코드 입력 (분할 화면용)</div>
+                  <div class="mini-input-row">
+                    <div class="mini-input">포트: 38412</div>
+                    <div class="mini-input">코드: 6자리</div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
           <div class="gallery-caption">
-            <h3>1. 원클릭 적용 화면</h3>
-            <p>크고 직관적인 파란 버튼 하나만 누르면 즉시 무음 모드가 활성화됩니다.</p>
+            <h3>1. [1. 초기 설정] 탭 (최초 1회)</h3>
+            <p>PC나 보조 앱 없이 앱 안에서 무선 디버깅 알림에 6자리만 입력하면 잠금이 해제됩니다.</p>
           </div>
         </div>
 
-        <!-- Screen 2: Active + KakaoTalk -->
+        <!-- Screen 2: Tab 2 Active + KakaoTalk -->
         <div class="gallery-item">
           <div class="phone-frame compact">
             <div class="phone-screen">
@@ -1784,7 +1945,11 @@
               <div class="app-ui">
                 <div class="app-header">
                   <div class="app-mini-icon"><svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/><path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E"/><g transform="translate(28.8,28.8) scale(2.1)"><path fill="#FFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></g></svg></div>
-                  <div class="app-title-wrap"><span class="app-title">셔터음 무음</span><span class="app-ver" data-version-text>v2.2.0</span></div>
+                  <div class="app-title-wrap"><span class="app-title">셔터음 무음</span><span class="app-ver" data-version-text>v3.0.0</span></div>
+                </div>
+                <div class="app-tabbar">
+                  <div class="app-tab-btn">1. 초기 설정 ✓</div>
+                  <div class="app-tab-btn active">2. 셔터음 무음</div>
                 </div>
                 <div class="app-card hero-c">
                   <div class="app-icon-circle" style="background:#e3f6ee;"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0F8A5F"><path d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></svg></div>
@@ -1800,21 +1965,13 @@
                     </div>
                     <div class="app-switch on"></div>
                   </div>
-                  <div class="app-divider"></div>
-                  <div class="app-row">
-                    <div>
-                      <div class="app-row-title">외부 앱 미디어 소리도 무음</div>
-                      <div class="app-row-sub">자체 효과음 앱용 선택 옵션</div>
-                    </div>
-                    <div class="app-switch"></div>
-                  </div>
                 </div>
               </div>
             </div>
           </div>
           <div class="gallery-caption">
-            <h3>2. 카카오톡 · 모든 앱 자동 무음</h3>
-            <p>카메라 센서가 열릴 때만 똑똑하게 무음으로 바꾸고, 닫으면 원래 소리를 되돌립니다.</p>
+            <h3>2. [2. 셔터음 무음] 탭 (원클릭 사용)</h3>
+            <p>버튼 한 번으로 기본 카메라와 카카오톡 사진까지 자동 무음, 닫으면 벨소리 복원!</p>
           </div>
         </div>
 
@@ -2031,6 +2188,22 @@
       const gearBtn = document.getElementById('heroGearBtn');
       const sheetOverlay = document.getElementById('heroSettingsOverlay');
       const closeSheet = document.getElementById('heroCloseSheet');
+      const heroTabSetup = document.getElementById('heroTabSetup');
+      const heroTabMain = document.getElementById('heroTabMain');
+      const heroPanelSetup = document.getElementById('heroPanelSetup');
+      const heroPanelMain = document.getElementById('heroPanelMain');
+      const heroJumpToMainBtn = document.getElementById('heroJumpToMainBtn');
+
+      function switchHeroTab(tab) {
+        const isSetup = tab === 'setup';
+        heroTabSetup.classList.toggle('active', isSetup);
+        heroTabMain.classList.toggle('active', !isSetup);
+        heroPanelSetup.style.display = isSetup ? 'block' : 'none';
+        heroPanelMain.style.display = isSetup ? 'none' : 'block';
+      }
+      if (heroTabSetup) heroTabSetup.addEventListener('click', () => switchHeroTab('setup'));
+      if (heroTabMain) heroTabMain.addEventListener('click', () => switchHeroTab('main'));
+      if (heroJumpToMainBtn) heroJumpToMainBtn.addEventListener('click', () => switchHeroTab('main'));
 
       function renderHeroPhone() {
         if (isMuted) {
@@ -2071,16 +2244,16 @@
 
     // 3. Interactive Playable Tutorial Video Player with Korean Neural Voiceover Sync
     const captions = [
-      "① 복잡한 명령어나 페어링 없이, 파란색 '적용' 버튼을 딱 한 번만 눌러주세요.",
-      "② 버튼 한 번으로 준비 끝! 앱을 닫고 평소처럼 벨소리 모드로 두셔도 자동 작동합니다.",
-      "③ 삼성 기본 카메라를 열면 즉시 0 dB 완전 무음! 셔터를 눌러 직접 체험해 보세요.",
+      "① PC·보조 앱 없이 [1. 초기 설정] 탭에서 '무선 디버깅 열기' 버튼을 눌러주세요.",
+      "② 상단 알림창에 6자리 페어링 코드만 입력 후 전송하면 모든 설정이 자동 완료됩니다.",
+      "③ [2. 셔터음 무음] 탭으로 자동 이동! 삼성 기본 카메라가 0 dB 완전 무음으로 작동합니다.",
       "④ 카카오톡 사진 촬영도 자동 무음, 카메라를 닫으면 원래 벨소리로 자동 복원됩니다."
     ];
     const audioFiles = [
-      'audio/step1.mp3',
-      'audio/step2.mp3',
-      'audio/step3.mp3',
-      'audio/step4.mp3'
+      'audio/step1.mp3?v=3',
+      'audio/step2.mp3?v=3',
+      'audio/step3.mp3?v=3',
+      'audio/step4.mp3?v=3'
     ];
     let currentScene = 0;
     let isPlaying = true;
@@ -2249,6 +2422,14 @@
 
     // Interactive buttons inside the tutorial phone
     document.getElementById('demoApplyBtn').addEventListener('click', () => goToScene(1));
+    const demoSendCodeBtn = document.getElementById('demoSendCodeBtn');
+    if (demoSendCodeBtn) {
+      demoSendCodeBtn.addEventListener('click', () => {
+        const st = document.getElementById('demoPairStatus');
+        if (st) st.textContent = '🎉 페어링 & 잠금 해제 완료! 2번 탭으로 이동합니다...';
+        setTimeout(() => goToScene(2), 650);
+      });
+    }
 
     document.getElementById('demoShutterBtn').addEventListener('click', () => {
       shotCounter++;
