@@ -1092,6 +1092,59 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
+    .ctrl-btn.voice-on {
+      background: var(--mint-soft);
+      color: var(--mint);
+      border: 1px solid rgba(13, 148, 104, 0.28);
+    }
+    .ctrl-btn.voice-prompt {
+      background: #111827;
+      color: #fff;
+      animation: softBounce 2.2s ease-in-out infinite;
+    }
+    @keyframes softBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      margin-right: 2px;
+    }
+    .eq-bars span {
+      width: 2.5px;
+      background: currentColor;
+      border-radius: 2px;
+      height: 4px;
+    }
+    .eq-bars.active span:nth-child(1) { animation: eq 0.65s ease-in-out infinite; }
+    .eq-bars.active span:nth-child(2) { animation: eq 0.5s ease-in-out 0.15s infinite; }
+    .eq-bars.active span:nth-child(3) { animation: eq 0.72s ease-in-out 0.3s infinite; }
+    @keyframes eq {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+    .voice-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue);
+      transition: all 0.16s ease;
+    }
+    .voice-banner:hover {
+      background: #d9e8fd;
+    }
+    .voice-banner.speaking {
+      background: var(--mint-soft);
+      color: var(--mint);
+    }
     .caption-bar {
       font-size: 13.5px;
       font-weight: 600;
@@ -1349,9 +1402,9 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span class="js-dl-label">무료 APK 다운로드 (v2.2.0)</span>
           </a>
-          <a href="#interactive-guide" class="btn-secondary">
-            <span>▶</span>
-            <span>사용 영상 바로 체험하기</span>
+          <a href="#interactive-guide" class="btn-secondary" id="heroWatchDemoBtn">
+            <span>🔊</span>
+            <span>음성 가이드 영상 바로 보기</span>
           </a>
         </div>
 
@@ -1493,9 +1546,15 @@
         <div class="video-topbar">
           <div class="video-live-pill">
             <span class="pulse-dot"></span>
-            <span>실전 사용 가이드 플레이어 · 직접 클릭 체험 지원</span>
+            <span>실전 사용 가이드 플레이어 · 음성 더빙 지원</span>
           </div>
-          <div class="video-timer" id="videoTimer">STEP 1 / 4 · 자동 재생 중</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button class="voice-banner" id="topVoiceBtn">
+              <span class="eq-bars" id="topEqBars"><span></span><span></span><span></span></span>
+              <span id="topVoiceLabel">🔊 아나운서 음성 켜기</span>
+            </button>
+            <div class="video-timer" id="videoTimer">STEP 1 / 4 · 자동 재생 중</div>
+          </div>
         </div>
 
         <div class="video-stage">
@@ -1666,10 +1725,11 @@
           <div class="controls-row">
             <div class="ctrl-group">
               <button class="ctrl-btn" id="playPauseBtn">⏸ 일시정지</button>
+              <button class="ctrl-btn voice-prompt" id="voiceToggleBtn">🔊 음성 더빙 켜기</button>
               <button class="ctrl-btn ghost" id="prevStepBtn">← 이전</button>
               <button class="ctrl-btn ghost" id="nextStepBtn">다음 →</button>
             </div>
-            <div class="caption-bar" id="videoCaption">① 앱을 열고 파란색 '적용' 버튼을 한 번 누르면 바로 시작됩니다.</div>
+            <div class="caption-bar" id="videoCaption">① 복잡한 명령어나 페어링 없이 파란색 '적용' 버튼을 딱 한 번만 눌러주세요.</div>
           </div>
         </div>
       </div>
@@ -2003,43 +2063,155 @@
       });
     })();
 
-    // 3. Interactive Playable Tutorial Video Player
+    // 3. Interactive Playable Tutorial Video Player with Korean Neural Voiceover Sync
     const captions = [
-      "① 앱을 열고 파란색 '적용' 버튼을 딱 한 번 누르면 바로 시작됩니다.",
-      "② 초록색 '모든 앱 무음 적용됨' 상태가 되면 끝! 평소처럼 벨소리 모드로 쓰세요.",
-      "③ 기본 카메라를 열면 0 dB 완전 무음! 왼쪽 셔터를 눌러 직접 찍어 보세요.",
-      "④ 카카오톡 카메라에서도 자동 무음 촬영 후, 닫으면 원래 벨소리로 자동 복원됩니다."
+      "① 복잡한 명령어나 페어링 없이, 파란색 '적용' 버튼을 딱 한 번만 눌러주세요.",
+      "② 버튼 한 번으로 준비 끝! 앱을 닫고 평소처럼 벨소리 모드로 두셔도 자동 작동합니다.",
+      "③ 삼성 기본 카메라를 열면 즉시 0 dB 완전 무음! 셔터를 눌러 직접 체험해 보세요.",
+      "④ 카카오톡 사진 촬영도 자동 무음, 카메라를 닫으면 원래 벨소리로 자동 복원됩니다."
+    ];
+    const audioFiles = [
+      'audio/step1.mp3',
+      'audio/step2.mp3',
+      'audio/step3.mp3',
+      'audio/step4.mp3'
     ];
     let currentScene = 0;
     let isPlaying = true;
+    let voiceEnabled = false;
     let sceneElapsed = 0;
-    const SCENE_DURATION = 4200;
+    const FALLBACK_SCENE_DURATION = 4800;
     let shotCounter = 0;
+    let nextSceneTimeout = null;
+
+    const narrator = new Audio();
+    narrator.preload = 'auto';
 
     const sceneEls = document.querySelectorAll('.demo-scene');
     const stepCards = document.querySelectorAll('.guide-step-card');
     const playPauseBtn = document.getElementById('playPauseBtn');
+    const voiceToggleBtn = document.getElementById('voiceToggleBtn');
+    const topVoiceBtn = document.getElementById('topVoiceBtn');
+    const topVoiceLabel = document.getElementById('topVoiceLabel');
+    const topEqBars = document.getElementById('topEqBars');
     const videoTimer = document.getElementById('videoTimer');
     const videoCaption = document.getElementById('videoCaption');
 
+    function updateVoiceButtons() {
+      const actuallySpeaking = voiceEnabled && isPlaying && !narrator.paused;
+      if (voiceEnabled) {
+        voiceToggleBtn.className = 'ctrl-btn voice-on';
+        voiceToggleBtn.textContent = '🔊 음성 더빙 켜짐';
+        topVoiceBtn.className = actuallySpeaking ? 'voice-banner speaking' : 'voice-banner';
+        topVoiceLabel.textContent = actuallySpeaking ? '아나운서 음성 재생 중' : '음성 더빙 켜짐';
+        topEqBars.classList.toggle('active', actuallySpeaking);
+      } else {
+        voiceToggleBtn.className = 'ctrl-btn voice-prompt';
+        voiceToggleBtn.textContent = '🔊 음성 더빙 켜기';
+        topVoiceBtn.className = 'voice-banner';
+        topVoiceLabel.textContent = '🔊 아나운서 음성 켜기';
+        topEqBars.classList.remove('active');
+      }
+    }
+
+    function stopNarration() {
+      clearTimeout(nextSceneTimeout);
+      nextSceneTimeout = null;
+      narrator.pause();
+      narrator.currentTime = 0;
+      updateVoiceButtons();
+    }
+
+    function playCurrentSceneAudio() {
+      clearTimeout(nextSceneTimeout);
+      nextSceneTimeout = null;
+      if (!voiceEnabled || !isPlaying) return;
+      const src = audioFiles[currentScene];
+      if (!narrator.src || !narrator.src.endsWith(src)) {
+        narrator.src = src;
+      }
+      narrator.currentTime = 0;
+      const playPromise = narrator.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => updateVoiceButtons()).catch(() => {
+          voiceEnabled = false;
+          updateVoiceButtons();
+        });
+      }
+    }
+
+    narrator.addEventListener('play', updateVoiceButtons);
+    narrator.addEventListener('pause', updateVoiceButtons);
+    narrator.addEventListener('ended', () => {
+      updateVoiceButtons();
+      if (isPlaying && voiceEnabled) {
+        nextSceneTimeout = setTimeout(() => {
+          goToScene(currentScene + 1);
+        }, 650);
+      }
+    });
+
     function updateProgressBars() {
+      let pct = 0;
+      if (voiceEnabled && narrator.duration && isFinite(narrator.duration) && narrator.duration > 0) {
+        pct = Math.min(100, (narrator.currentTime / narrator.duration) * 100);
+      } else {
+        pct = Math.min(100, (sceneElapsed / FALLBACK_SCENE_DURATION) * 100);
+      }
       for (let i = 0; i < 4; i++) {
         const fill = document.getElementById('segFill' + i);
         if (i < currentScene) fill.style.width = '100%';
-        else if (i === currentScene) fill.style.width = Math.min(100, (sceneElapsed / SCENE_DURATION) * 100) + '%';
+        else if (i === currentScene) fill.style.width = pct + '%';
         else fill.style.width = '0%';
       }
-      videoTimer.textContent = `STEP ${currentScene + 1} / 4 · ${isPlaying ? '자동 재생 중' : '일시정지 (직접 체험 가능)'}`;
+      const modeText = isPlaying ? (voiceEnabled ? '음성 안내 중' : '자동 재생 중') : '일시정지';
+      videoTimer.textContent = `STEP ${currentScene + 1} / 4 · ${modeText}`;
     }
 
     window.goToScene = function(index) {
+      clearTimeout(nextSceneTimeout);
+      nextSceneTimeout = null;
       currentScene = (index + 4) % 4;
       sceneElapsed = 0;
       sceneEls.forEach((el, idx) => el.classList.toggle('active', idx === currentScene));
       stepCards.forEach((el, idx) => el.classList.toggle('active', idx === currentScene));
       videoCaption.textContent = captions[currentScene];
+      if (voiceEnabled && isPlaying) {
+        playCurrentSceneAudio();
+      } else {
+        narrator.pause();
+        narrator.currentTime = 0;
+      }
       updateProgressBars();
+      updateVoiceButtons();
     };
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      if (voiceEnabled) {
+        isPlaying = true;
+        playPauseBtn.textContent = '⏸ 일시정지';
+        playCurrentSceneAudio();
+      } else {
+        stopNarration();
+      }
+      updateVoiceButtons();
+      updateProgressBars();
+    }
+
+    voiceToggleBtn.addEventListener('click', toggleVoice);
+    topVoiceBtn.addEventListener('click', toggleVoice);
+
+    // Hero CTA "음성 가이드 영상 바로 보기" scrolls and starts Step 1 with voiceover!
+    const heroWatchDemoBtn = document.getElementById('heroWatchDemoBtn');
+    if (heroWatchDemoBtn) {
+      heroWatchDemoBtn.addEventListener('click', () => {
+        voiceEnabled = true;
+        isPlaying = true;
+        playPauseBtn.textContent = '⏸ 일시정지';
+        goToScene(0);
+      });
+    }
 
     stepCards.forEach(card => {
       card.addEventListener('click', () => goToScene(Number(card.dataset.step)));
@@ -2050,7 +2222,20 @@
 
     playPauseBtn.addEventListener('click', () => {
       isPlaying = !isPlaying;
-      playPauseBtn.textContent = isPlaying ? '⏸ 일시정지' : '▶ 자동 재생';
+      playPauseBtn.textContent = isPlaying ? '⏸ 일시정지' : '▶ 재생';
+      if (voiceEnabled) {
+        if (isPlaying) {
+          if (narrator.ended || narrator.currentTime === 0) {
+            playCurrentSceneAudio();
+          } else {
+            narrator.play().catch(() => {});
+          }
+        } else {
+          clearTimeout(nextSceneTimeout);
+          narrator.pause();
+        }
+      }
+      updateVoiceButtons();
       updateProgressBars();
     });
     document.getElementById('prevStepBtn').addEventListener('click', () => goToScene(currentScene - 1));
@@ -2081,13 +2266,18 @@
 
     setInterval(() => {
       if (!isPlaying) return;
+      if (voiceEnabled) {
+        updateProgressBars();
+        return;
+      }
       sceneElapsed += 100;
-      if (sceneElapsed >= SCENE_DURATION) {
+      if (sceneElapsed >= FALLBACK_SCENE_DURATION) {
         goToScene(currentScene + 1);
       } else {
         updateProgressBars();
       }
     }, 100);
+    updateVoiceButtons();
 
     // 4. FAQ Accordion
     document.querySelectorAll('.faq-q').forEach(btn => {
