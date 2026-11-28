@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>셔터음 무음 — 버튼 한 번으로 갤럭시 카메라 완전 무음</title>
+  <meta name="description" content="ADB, 무선 디버깅, 페어링 같은 복잡한 과정 없이 버튼 딱 한 번으로 갤럭시 기본 카메라부터 카카오톡 사진까지 완전 무음으로 촬영하세요." />
+  <meta property="og:title" content="셔터음 무음 — 버튼 한 번으로 갤럭시 카메라 완전 무음" />
+  <meta property="og:description" content="복잡한 설정 없이 버튼 딱 한 번. 기본 카메라와 카카오톡 카메라까지 자동 무음 & 벨소리 자동 복원." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f7fb;
+      --surface-2: #edf2fa;
+      --card: #ffffff;
+      --border: #e5ebf4;
+      --text: #111827;
+      --text-sub: #566175;
+      --text-muted: #8490a5;
+      --blue: #1a73e8;
+      --blue-dark: #145cc0;
+      --blue-soft: #e8f1fe;
+      --mint: #0d9468;
+      --mint-soft: #e3f7ef;
+      --amber: #c7620a;
+      --amber-soft: #fff2e2;
+      --kakao: #fee500;
+      --kakao-text: #3c1e1e;
+      --shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 14px 36px rgba(17, 24, 39, 0.07);
+      --shadow-lg: 0 28px 64px rgba(17, 24, 39, 0.11);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(229, 235, 244, 0.85);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.24);
+    }
+    .brand-ver {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 6px 16px rgba(26, 115, 232, 0.22);
+    }
+    .nav-cta:hover {
+      background: var(--blue-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 72px 0 88px;
+      background:
+        radial-gradient(640px 420px at 14% 12%, rgba(26, 115, 232, 0.09), transparent 70%),
+        radial-gradient(560px 400px at 86% 24%, rgba(13, 148, 104, 0.08), transparent 70%),
+        linear-gradient(180deg, #ffffff 0%, #f7f9fd 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 4.8vw, 54px);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
+    .hero h1 .accent {
+      background: linear-gradient(120deg, #1a73e8 0%, #0d9468 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-desc {
+      margin-top: 20px;
+      font-size: 17.5px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      max-width: 530px;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 700; }
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 28px;
+      border-radius: 16px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(26, 115, 232, 0.28);
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(26, 115, 232, 0.34);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 24px;
+      border-radius: 16px;
+      background: #fff;
+      color: var(--text);
+      font-size: 15.5px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-secondary:hover {
+      border-color: #c7d5ea;
+      transform: translateY(-2px);
+    }
+    .dl-meta {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-checks {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .check-pill .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--mint-soft);
+      color: var(--mint);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Titanium Galaxy S24 Ultra Phone Frame */
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .phone-hint {
+      margin-top: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .phone-frame {
+      width: 320px;
+      background: linear-gradient(145deg, #2d3138 0%, #16191f 100%);
+      border-radius: 34px;
+      padding: 10px;
+      box-shadow:
+        0 32px 70px rgba(17, 24, 39, 0.18),
+        0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+      position: relative;
+    }
+    .phone-frame.compact {
+      width: 288px;
+      border-radius: 30px;
+      padding: 9px;
+    }
+    .phone-screen {
+      background: #f2f4f8;
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      color: #12141a;
+      user-select: none;
+    }
+    .phone-frame.compact .phone-screen {
+      border-radius: 22px;
+    }
+    .phone-notch {
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f2f4f8;
+      position: relative;
+    }
+    .phone-camera-hole {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #1b1e24;
+    }
+
+    /* Exact Android App UI Replica (v2.2.0 Light Theme) */
+    .app-ui {
+      padding: 6px 14px 16px;
+      font-family: 'Pretendard Variable', Pretendard, sans-serif;
+    }
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .app-mini-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .app-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      flex: 1;
+    }
+    .app-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #12141a;
+      letter-spacing: -0.02em;
+    }
+    .app-ver {
+      font-size: 10px;
+      font-weight: 600;
+      color: #5e6675;
+    }
+    .app-gear {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5e6675;
+      transition: background 0.15s;
+    }
+    .app-gear:hover { background: rgba(17, 24, 39, 0.06); }
+    .app-sub {
+      margin-top: 4px;
+      font-size: 10.5px;
+      color: #5e6675;
+    }
+    .app-device-pill {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #1a73e8;
+      background: #e8f1fd;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .app-card {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid #e4e8f0;
+      border-radius: 18px;
+      padding: 15px 14px;
+    }
+    .app-card.hero-c {
+      text-align: center;
+    }
+    .app-icon-circle {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: #f2f5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-status-pill {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .app-status-pill.muted {
+      color: #0f8a5f;
+      background: #e3f6ee;
+    }
+    .app-status-pill.off {
+      color: #c7620a;
+      background: #fff1e0;
+    }
+    .app-hero-title {
+      margin-top: 7px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #12141a;
+      letter-spacing: -0.02em;
+    }
+    .app-hero-desc {
+      margin-top: 5px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: #5e6675;
+    }
+    .app-btn-main {
+      margin-top: 13px;
+      width: 100%;
+      height: 40px;
+      border-radius: 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, filter 0.14s ease, background 0.2s ease;
+    }
+    .app-btn-main.apply {
+      background: #1a73e8;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(26, 115, 232, 0.25);
+    }
+    .app-btn-main.restore {
+      background: #e8ecf3;
+      color: #252b36;
+    }
+    .app-btn-main:active { transform: scale(0.97); }
+    .app-btn-outline {
+      margin-top: 7px;
+      width: 100%;
+      height: 33px;
+      border-radius: 11px;
+      border: 1px solid #e4e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      color: #12141a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+    .app-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .app-row-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #12141a;
+    }
+    .app-row-sub {
+      margin-top: 2px;
+      font-size: 9.5px;
+      line-height: 1.35;
+      color: #5e6675;
+    }
+    .app-switch {
+      width: 36px;
+      height: 21px;
+      border-radius: 999px;
+      background: #d5dce8;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .app-switch::after {
+      content: '';
+      position: absolute;
+      top: 2.5px;
+      left: 2.5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+      transition: transform 0.2s ease;
+    }
+    .app-switch.on {
+      background: #1a73e8;
+    }
+    .app-switch.on::after {
+      transform: translateX(15px);
+    }
+    .app-divider {
+      height: 1px;
+      background: #eceff4;
+      margin: 10px 0;
+    }
+    .app-kv-label {
+      font-size: 9.5px;
+      color: #5e6675;
+    }
+    .app-kv-val {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0f8a5f;
+      margin-top: 1px;
+    }
+
+    /* Bottom Sheet Replica inside Settings Phone */
+    .app-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.36);
+      display: flex;
+      align-items: flex-end;
+    }
+    .app-sheet {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 22px 22px 0 0;
+      padding: 10px 16px 18px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
+    }
+    .sheet-handle {
+      width: 32px;
+      height: 4px;
+      border-radius: 99px;
+      background: #dce2ec;
+      margin: 0 auto 14px;
+    }
+    .sheet-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .sheet-link-btn {
+      height: 31px;
+      border-radius: 9px;
+      border: 1px solid #e4e8f0;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #12141a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+
+    /* Sections */
+    section {
+      padding: 88px 0;
+    }
+    section.alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 52px;
+    }
+    .sec-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .sec-head h2 {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.24;
+    }
+    .sec-head p {
+      margin-top: 12px;
+      font-size: 16.5px;
+      color: var(--text-sub);
+    }
+
+    /* Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .compare-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .compare-card.old {
+      background: #fafbfd;
+    }
+    .compare-card.new {
+      border-color: rgba(26, 115, 232, 0.35);
+      box-shadow: 0 18px 44px rgba(26, 115, 232, 0.1);
+      position: relative;
+    }
+    .compare-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .compare-card.old .compare-badge {
+      background: #eef1f6;
+      color: #647084;
+    }
+    .compare-card.new .compare-badge {
+      background: var(--mint-soft);
+      color: var(--mint);
+    }
+    .compare-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .compare-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 15px;
+      color: var(--text-sub);
+    }
+    .compare-card.new .compare-list li {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .ic-x, .ic-ok {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ic-x { background: #fee2e2; color: #dc2626; }
+    .ic-ok { background: var(--mint-soft); color: var(--mint); }
+
+    /* Interactive Video Walkthrough Player */
+    .video-shell {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 32px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .video-topbar {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: #fbfcfe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .video-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 0 rgba(13, 148, 104, 0.5);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(13, 148, 104, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(13, 148, 104, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(13, 148, 104, 0); }
+    }
+    .video-timer {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .video-stage {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      padding: 36px 36px 30px;
+      align-items: center;
+      background:
+        radial-gradient(500px 320px at 26% 50%, rgba(26, 115, 232, 0.07), transparent 72%),
+        #ffffff;
+    }
+    .demo-phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .demo-screen-viewport {
+      height: 455px;
+      position: relative;
+      overflow: hidden;
+      background: #f2f4f8;
+    }
+    .demo-scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .demo-scene.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .tap-hotspot {
+      position: relative;
+    }
+    .tap-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 16px;
+      border: 2.5px solid #1a73e8;
+      animation: ringPulse 1.4s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes ringPulse {
+      0% { transform: scale(0.97); opacity: 0.95; }
+      100% { transform: scale(1.06); opacity: 0; }
+    }
+    .floating-toast {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 14px;
+      background: rgba(17, 24, 39, 0.9);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      z-index: 5;
+    }
+
+    /* Camera Viewfinder Scene */
+    .cam-view {
+      height: 100%;
+      background: linear-gradient(160deg, #dbeafe 0%, #f1f5f9 48%, #dcfce7 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .cam-banner {
+      margin: 12px 12px 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(13, 148, 104, 0.25);
+      border-radius: 12px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0d9468;
+      box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
+    }
+    .cam-subject {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+    .cam-frame-box {
+      width: 170px;
+      height: 170px;
+      border: 2px dashed rgba(26, 115, 232, 0.45);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.55);
+      gap: 8px;
+    }
+    .db-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      color: #0d9468;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(13, 148, 104, 0.12);
+    }
+    .cam-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .cam-flash.flash { opacity: 0.85; }
+    .cam-controls {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 14px 18px 18px;
+      border-top: 1px solid #e5ebf4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .shutter-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #1a73e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(26, 115, 232, 0.25);
+      transition: transform 0.12s ease;
+      position: relative;
+    }
+    .shutter-btn::after {
+      content: '';
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #1a73e8;
+    }
+    .shutter-btn:active { transform: scale(0.92); }
+    .shot-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #566175;
+      min-width: 64px;
+    }
+
+    /* KakaoTalk Scene */
+    .kakao-view {
+      height: 100%;
+      background: #bacee0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .kakao-top {
+      background: #a9c1d6;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1f2937;
+    }
+    .kakao-chat {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .k-bubble {
+      max-width: 82%;
+      padding: 8px 11px;
+      border-radius: 13px;
+      font-size: 11px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .k-bubble.other {
+      background: #ffffff;
+      color: #111827;
+      align-self: flex-start;
+    }
+    .k-bubble.me {
+      background: var(--kakao);
+      color: var(--kakao-text);
+      align-self: flex-end;
+      font-weight: 600;
+    }
+    .kakao-cam-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px;
+      margin: 4px 12px 10px;
+      border: 1.5px solid rgba(13, 148, 104, 0.3);
+      box-shadow: 0 8px 22px rgba(17, 24, 39, 0.12);
+    }
+    .kakao-cam-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0d9468;
+      margin-bottom: 8px;
+    }
+    .kakao-cam-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .kakao-btn-shoot {
+      flex: 1;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--kakao);
+      color: var(--kakao-text);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .kakao-btn-close {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: #edf2fa;
+      color: #252b36;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Right Side Step Guide inside Video Player */
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .guide-step-card {
+      text-align: left;
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      transition: all 0.22s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .guide-step-card:hover {
+      border-color: #c5d7f2;
+    }
+    .guide-step-card.active {
+      border-color: var(--blue);
+      background: #f5f9ff;
+      box-shadow: 0 10px 26px rgba(26, 115, 232, 0.1);
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .guide-step-card.active .step-num {
+      background: var(--blue);
+      color: #fff;
+    }
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .step-desc {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* Video Control Bar */
+    .video-controls {
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--border);
+      background: #fbfcfe;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .progress-segments {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .seg-track {
+      height: 6px;
+      border-radius: 99px;
+      background: #e5ebf4;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .seg-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1a73e8, #0d9468);
+      border-radius: 99px;
+      transition: width 0.1s linear;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--blue);
+      color: #fff;
+    }
+    .ctrl-btn.ghost {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .caption-bar {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    /* Real Screen Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .gallery-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .gallery-caption {
+      margin-top: 20px;
+    }
+    .gallery-caption h3 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .gallery-caption p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-sub);
+      max-width: 280px;
+    }
+
+    /* Use Cases Grid */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .case-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .case-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .case-emoji {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      margin-bottom: 16px;
+    }
+    .case-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .case-card p {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .faq-plus {
+      font-size: 20px;
+      color: var(--blue);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 24px 20px;
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Final CTA */
+    .cta-box {
+      background: linear-gradient(135deg, #1a73e8 0%, #0f5ec4 55%, #0d9468 100%);
+      border-radius: 32px;
+      padding: 58px 32px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 26px 60px rgba(26, 115, 232, 0.24);
+    }
+    .cta-box h2 {
+      font-size: clamp(26px, 3.8vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .cta-box p {
+      margin-top: 12px;
+      font-size: 16.5px;
+      opacity: 0.92;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-btn-white {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--blue);
+      font-size: 16.5px;
+      font-weight: 800;
+      padding: 17px 32px;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+      transition: transform 0.16s ease;
+    }
+    .cta-btn-white:hover { transform: translateY(-2px); }
+
+    /* Footer (Minimal, No GitHub Info) */
+    footer {
+      padding: 40px 0 48px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--text);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .footer-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .compare-grid,
+      .video-stage,
+      .gallery-grid,
+      .cases-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 64px; }
+      .video-stage { padding: 24px 18px; }
+      .phone-frame { width: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg viewBox="0 0 108 108" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <rect width="108" height="108" fill="#1A73E8" />
+            <path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E" />
+            <g transform="translate(28.8,28.8) scale(2.1)">
+              <path fill="#FFFFFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z" />
+            </g>
+          </svg>
+        </span>
+        <span>셔터음 무음</span>
+        <span class="brand-ver" data-version-badge>v2.2.0</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#why">왜 간편할까?</a>
+        <a href="#screens">실제 앱 화면</a>
+        <a href="#interactive-guide">사용 영상 가이드</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </div>
+
+      <a href="#download" class="nav-cta js-download-apk">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        APK 다운로드
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="download">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span>✨</span>
+          <span>갤럭시 S24 울트라 · 기본 카메라 &amp; 카카오톡 완벽 대응</span>
+        </div>
+        <h1>
+          복잡한 설정 없이,<br />
+          <span class="accent">버튼 딱 한 번</span>으로 완전 무음.
+        </h1>
+        <p class="hero-desc">
+          ADB 명령어, 무선 디버깅, 페어링 코드, 별도 보조 앱 같은 어려운 과정은 모두 잊으세요.
+          <strong>적용 버튼 한 번</strong>만 누르면 갤럭시 기본 카메라는 물론 <strong>카카오톡 사진 촬영</strong>까지 셔터 소리 없이 조용하게 찍고, 카메라를 닫으면 벨소리가 자동으로 돌아옵니다.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://github.com/cybereun/galaxy-shutter-mute/releases/latest/download/GalaxyShutterMute-v2.2.0.apk" class="btn-primary js-download-apk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="js-dl-label">무료 APK 다운로드 (v2.2.0)</span>
+          </a>
+          <a href="#interactive-guide" class="btn-secondary">
+            <span>▶</span>
+            <span>사용 영상 바로 체험하기</span>
+          </a>
+        </div>
+
+        <div class="dl-meta">
+          <span class="js-dl-meta">최신 버전 v2.2.0 · 10.5 MB · Android 10 이상 무료</span>
+          <span>·</span>
+          <span>광고 없음 · 개인정보 수집 없음</span>
+        </div>
+
+        <div class="hero-checks">
+          <div class="check-pill"><span class="dot">✓</span> ADB · 페어링 없이 버튼 1개</div>
+          <div class="check-pill"><span class="dot">✓</span> 카카오톡 · 인스타 · QR 모두 무음</div>
+          <div class="check-pill"><span class="dot">✓</span> 촬영 후 벨소리 자동 복원</div>
+        </div>
+      </div>
+
+      <!-- Interactive Hero Phone -->
+      <div class="phone-stage">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-notch"><div class="phone-camera-hole"></div></div>
+            <div class="app-ui" id="heroApp">
+              <div class="app-header">
+                <div class="app-mini-icon">
+                  <svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/><path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E"/><g transform="translate(28.8,28.8) scale(2.1)"><path fill="#FFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></g></svg>
+                </div>
+                <div class="app-title-wrap">
+                  <span class="app-title">셔터음 무음</span>
+                  <span class="app-ver" data-version-text>v2.2.0</span>
+                </div>
+                <button class="app-gear" id="heroGearBtn" aria-label="설정 미리보기">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14,12.94c0.04,-0.31 0.06,-0.63 0.06,-0.94s-0.02,-0.63 -0.06,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35C8.66,5.59 8.12,5.92 7.63,6.29L5.24,5.33c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87C2.62,9.08 2.66,9.34 2.86,9.48l2.03,1.58C4.84,11.36 4.8,11.69 4.8,12s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61L19.14,12.94zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6s3.6,1.62 3.6,3.6S13.98,15.6 12,15.6z"/></svg>
+                </button>
+              </div>
+              <div class="app-sub">버튼 한 번으로 갤럭시 기본 카메라 무음 촬영</div>
+              <div class="app-device-pill">SM-S928N · Galaxy S24 Ultra</div>
+
+              <div class="app-card hero-c">
+                <div class="app-icon-circle" id="heroIconCircle">
+                  <svg id="heroCamSvg" width="26" height="26" viewBox="0 0 24 24" fill="#0F8A5F"><path d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></svg>
+                </div>
+                <div class="app-status-pill muted" id="heroStatusPill">모든 앱 무음 적용됨</div>
+                <div class="app-hero-title" id="heroTitle">카메라 셔터음 무음 작동 중</div>
+                <div class="app-hero-desc" id="heroDesc">기본 카메라뿐 아니라 카카오톡·인스타그램·QR 스캔까지 자동 무음 처리되고 닫으면 원래 소리로 복원됩니다.</div>
+                <button class="app-btn-main restore" id="heroToggleBtn">해제 (셔터음 다시 켜기)</button>
+                <div class="app-btn-outline">기본 카메라 열어 바로 테스트</div>
+              </div>
+
+              <div class="app-card">
+                <div class="app-row">
+                  <div>
+                    <div class="app-row-title">카카오톡 · 다른 앱 카메라 포함</div>
+                    <div class="app-row-sub">카톡·인스타·QR 등 모든 앱 자동 무음</div>
+                  </div>
+                  <button class="app-switch on" id="heroKakaoSwitch" aria-label="카카오톡 포함 토글"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Settings Sheet overlay inside Hero phone -->
+            <div class="app-dim" id="heroSettingsOverlay" style="display:none;">
+              <div class="app-sheet">
+                <div class="sheet-handle"></div>
+                <div class="app-header">
+                  <div class="app-mini-icon">
+                    <svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/><path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E"/><g transform="translate(28.8,28.8) scale(2.1)"><path fill="#FFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></g></svg>
+                  </div>
+                  <div class="app-title-wrap">
+                    <span class="app-title" style="font-size:14px;">셔터음 무음</span>
+                    <span class="app-ver" data-version-text>v2.2.0</span>
+                  </div>
+                  <button id="heroCloseSheet" style="font-size:12px;font-weight:700;color:#5e6675;padding:4px 8px;">닫기</button>
+                </div>
+                <div class="app-divider"></div>
+                <div class="app-kv-label">개발자 정보</div>
+                <div style="font-size:12.5px;font-weight:800;margin-top:2px;">@2026 Lebi_Cybereun</div>
+                <div class="sheet-links">
+                  <a href="https://www.threads.com/@lebi_cyber" target="_blank" rel="noopener" class="sheet-link-btn">스레드</a>
+                  <a href="https://blog.naver.com/cybereunny" target="_blank" rel="noopener" class="sheet-link-btn">네이버 블로그</a>
+                </div>
+                <div class="app-divider"></div>
+                <div class="app-kv-label">앱 업데이트</div>
+                <div style="font-size:11px;font-weight:600;color:#0f8a5f;margin-top:2px;">현재 최신 버전입니다 (v2.2.0)</div>
+                <div class="app-btn-main apply" style="height:34px;font-size:11.5px;margin-top:9px;">업데이트 확인</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-hint">👆 위 휴대폰 안의 버튼과 ⚙ 아이콘을 직접 눌러보세요</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Why Section: Old Complex Way vs One Button -->
+  <section id="why">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">복잡한 과정 ZERO</span>
+        <h2>어려운 명령어는 그만.<br />이제 버튼 하나로 끝내세요.</h2>
+        <p>기존의 번거로운 무음 설정 과정을 누구나 3초 만에 쓸 수 있도록 단 하나의 버튼으로 압축했습니다.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card old">
+          <div class="compare-badge">기존의 복잡한 방법</div>
+          <h3>따라 하다가 포기하던 과정들</h3>
+          <ul class="compare-list">
+            <li><span class="ic-x">✕</span> PC에 USB 연결하고 검은 명령창에 ADB 명령어 직접 입력</li>
+            <li><span class="ic-x">✕</span> 개발자 옵션 켜고 무선 디버깅 6자리 페어링 코드 분할화면 입력</li>
+            <li><span class="ic-x">✕</span> 별도 보조 앱 설치 후 재부팅 때마다 매번 다시 실행</li>
+            <li><span class="ic-x">✕</span> 카카오톡으로 사진 보낼 때마다 상단바 내려서 수동 무음 전환</li>
+          </ul>
+        </div>
+
+        <div class="compare-card new">
+          <div class="compare-badge">셔터음 무음 앱</div>
+          <h3>버튼 딱 한 번이면 모든 촬영이 무음</h3>
+          <ul class="compare-list">
+            <li><span class="ic-ok">✓</span> 앱을 열고 <strong>'적용 (셔터음 끄기)' 버튼 한 번</strong> 클릭으로 완료</li>
+            <li><span class="ic-ok">✓</span> 별도 보조 앱, 페어링, 복잡한 터미널 명령어 전혀 불필요</li>
+            <li><span class="ic-ok">✓</span> <strong>삼성 기본 카메라 + 카카오톡 · 인스타 · QR 스캔</strong>까지 자동 감지</li>
+            <li><span class="ic-ok">✓</span> 카메라를 닫는 순간 <strong>원래 벨소리 모드로 자동 복원</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Playable Video Guide Section -->
+  <section class="alt" id="interactive-guide">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">초보자 인터랙티브 사용 영상</span>
+        <h2>보고, 직접 눌러보며 10초 만에 마스터</h2>
+        <p>재생 버튼을 눌러 영상처럼 순서대로 보거나, 휴대폰 화면의 <strong>적용 버튼·셔터·카카오톡 카메라</strong>를 직접 눌러 체험해 보세요.</p>
+      </div>
+
+      <div class="video-shell">
+        <div class="video-topbar">
+          <div class="video-live-pill">
+            <span class="pulse-dot"></span>
+            <span>실전 사용 가이드 플레이어 · 직접 클릭 체험 지원</span>
+          </div>
+          <div class="video-timer" id="videoTimer">STEP 1 / 4 · 자동 재생 중</div>
+        </div>
+
+        <div class="video-stage">
+          <!-- Interactive Phone Viewport -->
+          <div class="demo-phone-wrap">
+            <div class="phone-frame compact">
+              <div class="phone-screen">
+                <div class="phone-notch"><div class="phone-camera-hole"></div></div>
+                <div class="demo-screen-viewport">
+
+                  <!-- Scene 1: Tap Apply -->
+                  <div class="demo-scene active" data-scene="0">
+                    <div class="app-ui">
+                      <div class="app-header">
+                        <div class="app-mini-icon">
+                          <svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/><path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E"/><g transform="translate(28.8,28.8) scale(2.1)"><path fill="#FFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></g></svg>
+                        </div>
+                        <div class="app-title-wrap">
+                          <span class="app-title">셔터음 무음</span>
+                          <span class="app-ver" data-version-text>v2.2.0</span>
+                        </div>
+                      </div>
+                      <div class="app-card hero-c" style="margin-top:14px;">
+                        <div class="app-icon-circle">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="#C7620A"><path d="M9,2L7.17,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2h-3.17L15,2H9zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5s5,2.24 5,5S14.76,17 12,17zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3s3,-1.34 3,-3S13.66,9 12,9z"/></svg>
+                        </div>
+                        <div class="app-status-pill off">무음 꺼짐</div>
+                        <div class="app-hero-title">셔터음 무음이 꺼져 있습니다</div>
+                        <div class="app-hero-desc">아래 적용 버튼을 딱 한 번만 누르면 바로 켜집니다.</div>
+                        <div class="tap-hotspot">
+                          <span class="tap-ring"></span>
+                          <button class="app-btn-main apply" id="demoApplyBtn">👆 적용 (셔터음 끄기)</button>
+                        </div>
+                      </div>
+                      <div class="app-card">
+                        <div class="app-row">
+                          <div>
+                            <div class="app-row-title">카카오톡 · 다른 앱 카메라 포함</div>
+                            <div class="app-row-sub">기본 활성화 · 모든 앱 자동 감지</div>
+                          </div>
+                          <div class="app-switch on"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Scene 2: Active Confirmed -->
+                  <div class="demo-scene" data-scene="1">
+                    <div class="app-ui">
+                      <div class="app-header">
+                        <div class="app-mini-icon">
+                          <svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/><path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E"/><g transform="translate(28.8,28.8) scale(2.1)"><path fill="#FFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></g></svg>
+                        </div>
+                        <div class="app-title-wrap">
+                          <span class="app-title">셔터음 무음</span>
+                          <span class="app-ver" data-version-text>v2.2.0</span>
+                        </div>
+                      </div>
+                      <div class="app-card hero-c" style="margin-top:14px;border-color:rgba(13,148,104,0.35);">
+                        <div class="app-icon-circle" style="background:#e3f6ee;">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="#0F8A5F"><path d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></svg>
+                        </div>
+                        <div class="app-status-pill muted">모든 앱 무음 적용됨</div>
+                        <div class="app-hero-title">카메라 셔터음 무음 작동 중</div>
+                        <div class="app-hero-desc">이제 앱을 닫고 평소처럼 사용하셔도 됩니다.</div>
+                        <button class="app-btn-main restore" onclick="goToScene(2)">기본 카메라 테스트 →</button>
+                      </div>
+                      <div class="floating-toast">✓ 적용 완료! 이제 카메라 촬영 시 소리가 나지 않습니다.</div>
+                    </div>
+                  </div>
+
+                  <!-- Scene 3: Native Camera Silent Shoot -->
+                  <div class="demo-scene" data-scene="2">
+                    <div class="cam-view">
+                      <div class="cam-flash" id="camFlash"></div>
+                      <div class="cam-banner">
+                        <span>🔇 자동 무음 작동 중</span>
+                        <span>삼성 기본 카메라</span>
+                      </div>
+                      <div class="cam-subject">
+                        <div class="cam-frame-box">
+                          <span style="font-size:44px;">☕</span>
+                          <span style="font-size:11px;font-weight:700;color:#475569;">조용한 카페에서 촬영</span>
+                          <div class="db-meter" id="dbMeter">🔇 0 dB · 완전 무음</div>
+                        </div>
+                      </div>
+                      <div class="cam-controls">
+                        <span class="shot-count" id="shotCount">촬영 0장</span>
+                        <button class="shutter-btn" id="demoShutterBtn" aria-label="무음 촬영 테스트"></button>
+                        <span class="shot-count" style="text-align:right;color:#0d9468;">소리 0%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Scene 4: KakaoTalk Camera Auto-Mute & Restore -->
+                  <div class="demo-scene" data-scene="3">
+                    <div class="kakao-view">
+                      <div class="kakao-top">
+                        <span>← 친구 채팅방</span>
+                        <span style="font-size:10px;background:#fff;padding:2px 8px;border-radius:99px;color:#0d9468;" id="kakaoRingerPill">🔇 촬영 중 자동 무음</span>
+                      </div>
+                      <div class="kakao-chat" id="kakaoChatArea">
+                        <div class="k-bubble other">지금 카페 분위기 어때? 사진 한 장만 찍어줘!</div>
+                        <div class="k-bubble me" id="kakaoSentBubble" style="display:none;">📷 방금 무음으로 조용히 찍어 보냈어!</div>
+                      </div>
+                      <div class="kakao-cam-card">
+                        <div class="kakao-cam-head">
+                          <span>💬 카카오톡 카메라 감지됨</span>
+                          <span>0 dB 무음</span>
+                        </div>
+                        <div class="kakao-cam-actions">
+                          <button class="kakao-btn-shoot" id="demoKakaoShoot">📷 무음으로 찍어 보내기</button>
+                          <button class="kakao-btn-close" id="demoKakaoClose">닫기</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Synced Step Cards -->
+          <div class="guide-steps" id="guideSteps">
+            <button class="guide-step-card active" data-step="0">
+              <div class="step-num">1</div>
+              <div>
+                <div class="step-title">앱 열고 '적용' 버튼 딱 한 번 클릭</div>
+                <div class="step-desc">복잡한 메뉴나 영문 명령어를 찾을 필요가 없습니다. 화면 한가운데 파란색 <strong>적용 버튼</strong>만 한 번 누르세요.</div>
+              </div>
+            </button>
+
+            <button class="guide-step-card" data-step="1">
+              <div class="step-num">2</div>
+              <div>
+                <div class="step-title">즉시 활성화 완료 — 앱을 닫아도 계속 유지</div>
+                <div class="step-desc">'모든 앱 무음 적용됨' 초록 배지가 뜨면 끝! 평소처럼 휴대폰을 <strong>벨소리 모드</strong>로 두셔도 됩니다.</div>
+              </div>
+            </button>
+
+            <button class="guide-step-card" data-step="2">
+              <div class="step-num">3</div>
+              <div>
+                <div class="step-title">기본 카메라에서 0 dB 완전 무음 촬영</div>
+                <div class="step-desc">삼성 기본 카메라를 여는 순간 자동으로 무음이 적용됩니다. 왼쪽 <strong>파란 셔터 버튼</strong>을 직접 눌러 체험해 보세요.</div>
+              </div>
+            </button>
+
+            <button class="guide-step-card" data-step="3">
+              <div class="step-num">4</div>
+              <div>
+                <div class="step-title">카카오톡 카메라도 자동 무음 → 종료 시 벨소리 원복</div>
+                <div class="step-desc">카카오톡 채팅방에서 바로 사진을 찍어도 소리가 나지 않으며, 카메라를 닫으면 <strong>원래 벨소리 모드로 자동 복원</strong>됩니다.</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Video Player Bottom Bar -->
+        <div class="video-controls">
+          <div class="progress-segments">
+            <div class="seg-track" data-seg="0"><div class="seg-fill" id="segFill0"></div></div>
+            <div class="seg-track" data-seg="1"><div class="seg-fill" id="segFill1"></div></div>
+            <div class="seg-track" data-seg="2"><div class="seg-fill" id="segFill2"></div></div>
+            <div class="seg-track" data-seg="3"><div class="seg-fill" id="segFill3"></div></div>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-group">
+              <button class="ctrl-btn" id="playPauseBtn">⏸ 일시정지</button>
+              <button class="ctrl-btn ghost" id="prevStepBtn">← 이전</button>
+              <button class="ctrl-btn ghost" id="nextStepBtn">다음 →</button>
+            </div>
+            <div class="caption-bar" id="videoCaption">① 앱을 열고 파란색 '적용' 버튼을 한 번 누르면 바로 시작됩니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real App Screen Gallery -->
+  <section id="screens">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">실제 앱 실행 화면</span>
+        <h2>불필요한 건 다 뺐습니다.<br />한눈에 들어오는 미니멀 화면.</h2>
+        <p>갤럭시 One UI 감성에 맞춘 밝고 깔끔한 인터페이스로 처음 설치한 분도 3초 만에 이해할 수 있습니다.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Screen 1: Apply Ready -->
+        <div class="gallery-item">
+          <div class="phone-frame compact">
+            <div class="phone-screen">
+              <div class="phone-notch"><div class="phone-camera-hole"></div></div>
+              <div class="app-ui">
+                <div class="app-header">
+                  <div class="app-mini-icon"><svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/><path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E"/><g transform="translate(28.8,28.8) scale(2.1)"><path fill="#FFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></g></svg></div>
+                  <div class="app-title-wrap"><span class="app-title">셔터음 무음</span><span class="app-ver" data-version-text>v2.2.0</span></div>
+                </div>
+                <div class="app-card hero-c">
+                  <div class="app-icon-circle"><svg width="24" height="24" viewBox="0 0 24 24" fill="#C7620A"><path d="M9,2L7.17,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2h-3.17L15,2H9zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5s5,2.24 5,5S14.76,17 12,17zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3s3,-1.34 3,-3S13.66,9 12,9z"/></svg></div>
+                  <div class="app-status-pill off">무음 꺼짐</div>
+                  <div class="app-hero-title">셔터음 무음이 꺼져 있습니다</div>
+                  <div class="app-hero-desc">아래 '적용' 버튼을 한 번 누르면 기본 카메라 및 카카오톡 촬영 시 소리가 나지 않습니다.</div>
+                  <div class="app-btn-main apply">적용 (셔터음 끄기)</div>
+                </div>
+                <div class="app-card">
+                  <div class="app-kv-label">시스템 강제 셔터음 상태</div>
+                  <div class="app-kv-val">해제 완료 (정상)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-caption">
+            <h3>1. 원클릭 적용 화면</h3>
+            <p>크고 직관적인 파란 버튼 하나만 누르면 즉시 무음 모드가 활성화됩니다.</p>
+          </div>
+        </div>
+
+        <!-- Screen 2: Active + KakaoTalk -->
+        <div class="gallery-item">
+          <div class="phone-frame compact">
+            <div class="phone-screen">
+              <div class="phone-notch"><div class="phone-camera-hole"></div></div>
+              <div class="app-ui">
+                <div class="app-header">
+                  <div class="app-mini-icon"><svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/><path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E"/><g transform="translate(28.8,28.8) scale(2.1)"><path fill="#FFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></g></svg></div>
+                  <div class="app-title-wrap"><span class="app-title">셔터음 무음</span><span class="app-ver" data-version-text>v2.2.0</span></div>
+                </div>
+                <div class="app-card hero-c">
+                  <div class="app-icon-circle" style="background:#e3f6ee;"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0F8A5F"><path d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></svg></div>
+                  <div class="app-status-pill muted">모든 앱 무음 적용됨</div>
+                  <div class="app-hero-title">카메라 셔터음 무음 작동 중</div>
+                  <div class="app-btn-main restore">해제 (셔터음 다시 켜기)</div>
+                </div>
+                <div class="app-card">
+                  <div class="app-row">
+                    <div>
+                      <div class="app-row-title">카카오톡 · 다른 앱 카메라 포함</div>
+                      <div class="app-row-sub">카톡·인스타·QR·신분증 자동 무음</div>
+                    </div>
+                    <div class="app-switch on"></div>
+                  </div>
+                  <div class="app-divider"></div>
+                  <div class="app-row">
+                    <div>
+                      <div class="app-row-title">외부 앱 미디어 소리도 무음</div>
+                      <div class="app-row-sub">자체 효과음 앱용 선택 옵션</div>
+                    </div>
+                    <div class="app-switch"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-caption">
+            <h3>2. 카카오톡 · 모든 앱 자동 무음</h3>
+            <p>카메라 센서가 열릴 때만 똑똑하게 무음으로 바꾸고, 닫으면 원래 소리를 되돌립니다.</p>
+          </div>
+        </div>
+
+        <!-- Screen 3: Settings & Auto Update -->
+        <div class="gallery-item">
+          <div class="phone-frame compact">
+            <div class="phone-screen" style="min-height:434px;">
+              <div class="phone-notch"><div class="phone-camera-hole"></div></div>
+              <div class="app-ui" style="opacity:0.45;">
+                <div class="app-header">
+                  <div class="app-mini-icon"><svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/></svg></div>
+                  <div class="app-title-wrap"><span class="app-title">셔터음 무음</span><span class="app-ver" data-version-text>v2.2.0</span></div>
+                </div>
+                <div class="app-card hero-c" style="height:180px;"></div>
+              </div>
+              <div class="app-dim">
+                <div class="app-sheet">
+                  <div class="sheet-handle"></div>
+                  <div class="app-header">
+                    <div class="app-mini-icon"><svg viewBox="0 0 108 108" width="100%" height="100%"><rect width="108" height="108" fill="#1A73E8"/><path d="M0,62 C36,44 72,82 108,58 L108,108 L0,108 Z" fill="#0F4C9E"/><g transform="translate(28.8,28.8) scale(2.1)"><path fill="#FFF" d="M2.1,2.1L0.69,3.51l2.44,2.44C2.45,6.32 2,7.03 2,7.85V19c0,1.1 0.9,2 2,2h13.15l2.34,2.34l1.41,-1.41L2.1,2.1zM4,19V7.85l2.58,2.58C6.21,11.07 6,11.81 6,12.6c0,2.48 2.02,4.5 4.5,4.5c0.79,0 1.53,-0.21 2.17,-0.58L15.15,19H4zM10.5,15.1c-1.38,0 -2.5,-1.12 -2.5,-2.5c0,-0.23 0.04,-0.45 0.1,-0.66l3.06,3.06C10.95,15.06 10.73,15.1 10.5,15.1zM20,6h-3.17L15,4H9l-1.17,1.28l1.44,1.44L9.88,6h4.24l1.83,2H20v9.12l2,2V8C22,6.9 21.1,6 20,6zM14.9,13.26c0.06,-0.21 0.1,-0.43 0.1,-0.66c0,-2.48 -2.02,-4.5 -4.5,-4.5c-0.23,0 -0.45,0.04 -0.66,0.1L14.9,13.26z"/></g></svg></div>
+                    <div class="app-title-wrap"><span class="app-title" style="font-size:14px;">셔터음 무음</span><span class="app-ver" data-version-text>v2.2.0</span></div>
+                  </div>
+                  <div class="app-divider"></div>
+                  <div class="app-kv-label">개발자 정보</div>
+                  <div style="font-size:12.5px;font-weight:800;margin-top:2px;">@2026 Lebi_Cybereun</div>
+                  <div class="sheet-links">
+                    <div class="sheet-link-btn">스레드</div>
+                    <div class="sheet-link-btn">네이버 블로그</div>
+                  </div>
+                  <div class="app-divider"></div>
+                  <div class="app-kv-label">앱 업데이트</div>
+                  <div style="font-size:11px;font-weight:700;color:#0f8a5f;margin-top:2px;">새 버전 자동 인식 &amp; 원클릭 설치</div>
+                  <div class="app-btn-main apply" style="height:35px;font-size:11.5px;margin-top:9px;">업데이트 확인</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gallery-caption">
+            <h3>3. 미니멀 설정 &amp; 자동 업데이트</h3>
+            <p>새 버전이 출시되면 앱 안에서 자동으로 인식해 바로 다운로드하고 업데이트할 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">일상 속 모든 조용한 순간</span>
+        <h2>이런 순간, 눈치 보지 않고<br />자연스럽게 기록하세요.</h2>
+        <p>정숙함이 필요한 공간에서 매번 벨소리를 끄고 켤 필요 없이, 카메라를 열면 알아서 조용해집니다.</p>
+      </div>
+
+      <div class="cases-grid">
+        <div class="case-card">
+          <div class="case-emoji">💬</div>
+          <h3>카카오톡 채팅방 바로 촬영</h3>
+          <p>대화 중 바로 사진을 찍어 보낼 때도 찰칵 소리 없이 조용하게 촬영하고 전송할 수 있습니다.</p>
+        </div>
+        <div class="case-card">
+          <div class="case-emoji">☕</div>
+          <h3>조용한 카페 · 도서관</h3>
+          <p>공부 자료나 커피 한 잔을 기록할 때 주변 사람들의 시선을 방해하지 않고 깔끔하게 촬영하세요.</p>
+        </div>
+        <div class="case-card">
+          <div class="case-emoji">👶</div>
+          <h3>잠든 아이 · 반려동물</h3>
+          <p>셔터 소리에 깨거나 놀라기 쉬운 아기와 반려동물의 사랑스러운 순간을 그대로 담을 수 있습니다.</p>
+        </div>
+        <div class="case-card">
+          <div class="case-emoji">🎓</div>
+          <h3>강의실 · 회의실 필기</h3>
+          <p>수업 칠판이나 회의 화이트보드 내용을 촬영할 때 정적을 깨지 않고 빠르게 기록합니다.</p>
+        </div>
+        <div class="case-card">
+          <div class="case-emoji">🖼️</div>
+          <h3>전시회 · 박물관</h3>
+          <p>촬영이 허용된 전시 공간에서도 다른 관람객의 감상을 방해하지 않는 매너 촬영이 가능합니다.</p>
+        </div>
+        <div class="case-card">
+          <div class="case-emoji">🏦</div>
+          <h3>QR 스캔 · 서류 및 신분증</h3>
+          <p>은행 앱 신분증 촬영, 문서 스캔, QR 코드 인식 등 외부 앱 카메라까지 빠짐없이 조용하게 작동합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">자주 묻는 질문</span>
+        <h2>궁금한 점을 빠르게 확인하세요</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q">
+            <span>정말 ADB나 무선 디버깅 페어링 없이 쓸 수 있나요?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            네! Shizuku 설치나 무선 디버깅 페어링 같은 복잡한 보조 앱 과정이 전혀 필요 없습니다. 앱을 설치하고 <strong>적용 버튼 한 번</strong>으로 기본 카메라와 카카오톡 등 모든 앱의 카메라 자동 무음을 바로 켜고 끌 수 있습니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>평소에 전화나 카톡 알림 벨소리가 안 울리게 되나요?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            아니요! 카메라가 켜져 있는 동안에만 잠시 무음으로 전환되며, 카메라 화면을 닫는 즉시 원래 설정해 두셨던 벨소리 모드로 <strong>자동 복원</strong>됩니다. 통화나 영상통화 중에도 방해하지 않도록 안전 장치가 포함되어 있습니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>카카오톡이나 인스타그램 카메라에서도 소리가 안 나나요?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            네, 기본으로 켜져 있는 <strong>'카카오톡 · 다른 앱 카메라 포함'</strong> 기능이 카메라 센서 실행을 실시간으로 감지해 카카오톡, 인스타그램, QR 스캔, 은행 앱 등 모든 앱에서 자동으로 무음 처리합니다. 만약 자체 효과음을 미디어 볼륨으로 재생하는 특수 앱이라면 두 번째 스위치(외부 앱 미디어 소리 무음)를 켜시면 완벽하게 해결됩니다.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>새 버전이 나오면 어떻게 업데이트하나요?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-a">
+            앱 우측 상단의 <strong>설정(⚙) 아이콘 → 업데이트 확인</strong> 버튼을 누르면 최신 버전을 자동으로 인식해 바로 다운로드하고 설치할 수 있습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Download CTA -->
+  <section style="padding-top:16px;">
+    <div class="container">
+      <div class="cta-box">
+        <h2>지금 바로 조용한 촬영을 시작해 보세요</h2>
+        <p>복잡한 설정 없이 버튼 딱 한 번. 갤럭시 기본 카메라부터 카카오톡 사진까지 가볍고 깔끔하게 무음으로 전환합니다.</p>
+        <a href="https://github.com/cybereun/galaxy-shutter-mute/releases/latest/download/GalaxyShutterMute-v2.2.0.apk" class="cta-btn-white js-download-apk">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="js-dl-label">무료 APK 다운로드 (v2.2.0)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer (No GitHub Info) -->
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>@2026 Lebi_Cybereun</strong> · 셔터음 무음 <span data-version-text>v2.2.0</span></div>
+      <div class="footer-links">
+        <a href="https://www.threads.com/@lebi_cyber" target="_blank" rel="noopener" class="footer-pill">스레드</a>
+        <a href="https://blog.naver.com/cybereunny" target="_blank" rel="noopener" class="footer-pill">네이버 블로그</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Silently fetch latest APK version & direct download URL without exposing any GitHub UI
+    (function loadLatestRelease() {
+      const apiEndpoint = atob('aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy9jeWJlcmV1bi9nYWxheHktc2h1dHRlci1tdXRlL3JlbGVhc2VzL2xhdGVzdA==');
+      fetch(apiEndpoint, { headers: { Accept: 'application/vnd.github+json' } })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !data.tag_name) return;
+          const ver = data.tag_name.startsWith('v') ? data.tag_name : 'v' + data.tag_name;
+          const apk = (data.assets || []).find(a => /\.apk$/i.test(a.name || ''));
+          if (apk && apk.browser_download_url) {
+            document.querySelectorAll('.js-download-apk').forEach(el => {
+              el.setAttribute('href', apk.browser_download_url);
+            });
+            const mb = apk.size ? (apk.size / (1024 * 1024)).toFixed(1) + ' MB' : '10.5 MB';
+            document.querySelectorAll('.js-dl-meta').forEach(el => {
+              el.textContent = `최신 버전 ${ver} · ${mb} · Android 10 이상 무료`;
+            });
+          }
+          document.querySelectorAll('.js-dl-label').forEach(el => {
+            el.textContent = `무료 APK 다운로드 (${ver})`;
+          });
+          document.querySelectorAll('[data-version-badge],[data-version-text]').forEach(el => {
+            el.textContent = ver;
+          });
+        })
+        .catch(() => {});
+    })();
+
+    // 2. Hero Interactive Phone Controls
+    (function initHeroPhone() {
+      let isMuted = true;
+      let kakaoOn = true;
+      const pill = document.getElementById('heroStatusPill');
+      const title = document.getElementById('heroTitle');
+      const desc = document.getElementById('heroDesc');
+      const btn = document.getElementById('heroToggleBtn');
+      const svg = document.getElementById('heroCamSvg');
+      const iconCircle = document.getElementById('heroIconCircle');
+      const kakaoSwitch = document.getElementById('heroKakaoSwitch');
+      const gearBtn = document.getElementById('heroGearBtn');
+      const sheetOverlay = document.getElementById('heroSettingsOverlay');
+      const closeSheet = document.getElementById('heroCloseSheet');
+
+      function renderHeroPhone() {
+        if (isMuted) {
+          pill.className = 'app-status-pill muted';
+          pill.textContent = kakaoOn ? '모든 앱 무음 적용됨' : '기본 카메라 무음 적용됨';
+          title.textContent = '카메라 셔터음 무음 작동 중';
+          desc.textContent = kakaoOn
+            ? '기본 카메라뿐 아니라 카카오톡·인스타그램·QR 스캔까지 자동 무음 처리되고 닫으면 원래 소리로 복원됩니다.'
+            : '평소 벨소리 모드여도 삼성 기본 카메라를 열면 자동으로 무음이 되고, 닫으면 원래 소리로 돌아옵니다.';
+          btn.className = 'app-btn-main restore';
+          btn.textContent = '해제 (셔터음 다시 켜기)';
+          svg.setAttribute('fill', '#0F8A5F');
+          iconCircle.style.background = '#e3f6ee';
+        } else {
+          pill.className = 'app-status-pill off';
+          pill.textContent = '무음 꺼짐';
+          title.textContent = '셔터음 무음이 꺼져 있습니다';
+          desc.textContent = "아래 '적용' 버튼을 한 번 누르면 기본 카메라 및 카카오톡 등 촬영 시 셔터 소리가 나지 않도록 바로 적용됩니다.";
+          btn.className = 'app-btn-main apply';
+          btn.textContent = '적용 (셔터음 끄기)';
+          svg.setAttribute('fill', '#C7620A');
+          iconCircle.style.background = '#fff1e0';
+        }
+      }
+
+      btn.addEventListener('click', () => { isMuted = !isMuted; renderHeroPhone(); });
+      kakaoSwitch.addEventListener('click', () => {
+        kakaoOn = !kakaoOn;
+        kakaoSwitch.classList.toggle('on', kakaoOn);
+        renderHeroPhone();
+      });
+      gearBtn.addEventListener('click', () => { sheetOverlay.style.display = 'flex'; });
+      closeSheet.addEventListener('click', () => { sheetOverlay.style.display = 'none'; });
+      sheetOverlay.addEventListener('click', (e) => {
+        if (e.target === sheetOverlay) sheetOverlay.style.display = 'none';
+      });
+    })();
+
+    // 3. Interactive Playable Tutorial Video Player
+    const captions = [
+      "① 앱을 열고 파란색 '적용' 버튼을 딱 한 번 누르면 바로 시작됩니다.",
+      "② 초록색 '모든 앱 무음 적용됨' 상태가 되면 끝! 평소처럼 벨소리 모드로 쓰세요.",
+      "③ 기본 카메라를 열면 0 dB 완전 무음! 왼쪽 셔터를 눌러 직접 찍어 보세요.",
+      "④ 카카오톡 카메라에서도 자동 무음 촬영 후, 닫으면 원래 벨소리로 자동 복원됩니다."
+    ];
+    let currentScene = 0;
+    let isPlaying = true;
+    let sceneElapsed = 0;
+    const SCENE_DURATION = 4200;
+    let shotCounter = 0;
+
+    const sceneEls = document.querySelectorAll('.demo-scene');
+    const stepCards = document.querySelectorAll('.guide-step-card');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const videoTimer = document.getElementById('videoTimer');
+    const videoCaption = document.getElementById('videoCaption');
+
+    function updateProgressBars() {
+      for (let i = 0; i < 4; i++) {
+        const fill = document.getElementById('segFill' + i);
+        if (i < currentScene) fill.style.width = '100%';
+        else if (i === currentScene) fill.style.width = Math.min(100, (sceneElapsed / SCENE_DURATION) * 100) + '%';
+        else fill.style.width = '0%';
+      }
+      videoTimer.textContent = `STEP ${currentScene + 1} / 4 · ${isPlaying ? '자동 재생 중' : '일시정지 (직접 체험 가능)'}`;
+    }
+
+    window.goToScene = function(index) {
+      currentScene = (index + 4) % 4;
+      sceneElapsed = 0;
+      sceneEls.forEach((el, idx) => el.classList.toggle('active', idx === currentScene));
+      stepCards.forEach((el, idx) => el.classList.toggle('active', idx === currentScene));
+      videoCaption.textContent = captions[currentScene];
+      updateProgressBars();
+    };
+
+    stepCards.forEach(card => {
+      card.addEventListener('click', () => goToScene(Number(card.dataset.step)));
+    });
+    document.querySelectorAll('.seg-track').forEach(track => {
+      track.addEventListener('click', () => goToScene(Number(track.dataset.seg)));
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playPauseBtn.textContent = isPlaying ? '⏸ 일시정지' : '▶ 자동 재생';
+      updateProgressBars();
+    });
+    document.getElementById('prevStepBtn').addEventListener('click', () => goToScene(currentScene - 1));
+    document.getElementById('nextStepBtn').addEventListener('click', () => goToScene(currentScene + 1));
+
+    // Interactive buttons inside the tutorial phone
+    document.getElementById('demoApplyBtn').addEventListener('click', () => goToScene(1));
+
+    document.getElementById('demoShutterBtn').addEventListener('click', () => {
+      shotCounter++;
+      const flash = document.getElementById('camFlash');
+      flash.classList.add('flash');
+      setTimeout(() => flash.classList.remove('flash'), 140);
+      document.getElementById('shotCount').textContent = `촬영 ${shotCounter}장`;
+      document.getElementById('dbMeter').textContent = `🔇 0 dB · 무음 촬영 완료 (#${shotCounter})`;
+      sceneElapsed = 0;
+    });
+
+    document.getElementById('demoKakaoShoot').addEventListener('click', () => {
+      document.getElementById('kakaoSentBubble').style.display = 'block';
+      document.getElementById('kakaoRingerPill').textContent = '🔇 0 dB 전송 완료!';
+      sceneElapsed = 0;
+    });
+    document.getElementById('demoKakaoClose').addEventListener('click', () => {
+      document.getElementById('kakaoRingerPill').textContent = '🔔 원래 벨소리 자동 복원됨';
+      sceneElapsed = 0;
+    });
+
+    setInterval(() => {
+      if (!isPlaying) return;
+      sceneElapsed += 100;
+      if (sceneElapsed >= SCENE_DURATION) {
+        goToScene(currentScene + 1);
+      } else {
+        updateProgressBars();
+      }
+    }, 100);
+
+    // 4. FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
