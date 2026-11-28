@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="surface_bg">#0D0F14</color>
+    <color name="card_bg">#171A21</color>
+    <color name="card_stroke">#262B36</color>
+    <color name="text_primary">#F2F5FA</color>
+    <color name="text_secondary">#9AA3B5</color>
+    <color name="accent_primary">#3B82F6</color>
+    <color name="accent_soft_bg">#1B2A44</color>
+    <color name="status_muted_fg">#34D399</color>
+    <color name="status_muted_bg">#113328</color>
+    <color name="status_forced_fg">#FBBF24</color>
+    <color name="status_forced_bg">#332710</color>
+    <color name="button_restore_bg">#262B36</color>
+    <color name="button_restore_fg">#E5E9F0</color>
+    <color name="icon_circle_bg">#202530</color>
+    <color name="divider">#252A34</color>
+</resources>

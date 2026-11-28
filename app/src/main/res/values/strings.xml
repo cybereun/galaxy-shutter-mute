@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">셔터음 무음</string>
+    <string name="tile_label">셔터음 무음</string>
+    <string name="app_subtitle">버튼 한 번으로 갤럭시 기본 카메라 무음 촬영</string>
+    <string name="a11y_service_label">셔터음 무음 (카메라 자동 무음)</string>
+    <string name="a11y_service_description">기본 카메라 앱이 실행될 때만 자동으로 무음으로 전환하고, 카메라를 닫으면 원래 벨소리 상태로 복원합니다. 화면 내용은 읽지 않습니다.</string>
+</resources>
