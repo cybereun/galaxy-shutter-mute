@@ -1,11 +1,11 @@
 ﻿$ErrorActionPreference = "Continue"
 $ProgressPreference = "SilentlyContinue"
 
-$Version = "2.2.0"
+$Version = "3.0.0"
 $Tag = "v$Version"
 $RepoName = "galaxy-shutter-mute"
 $ProjectSrc = "y:\내 드라이브\AI\App_Bulid\galaxy-shutter-mute"
-$BuildDir = Join-Path $env:LOCALAPPDATA "Temp\galaxy-shutter-mute-build-v22"
+$BuildDir = Join-Path $env:LOCALAPPDATA "Temp\galaxy-shutter-mute-build-v30"
 $GitStageDir = Join-Path $env:LOCALAPPDATA "Temp\galaxy-shutter-mute-git"
 $SdkRoot = Join-Path $env:LOCALAPPDATA "Android\Sdk"
 $JavaHome = "C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot"
@@ -20,7 +20,7 @@ $env:PATH = "$JavaHome\bin;C:\Program Files\Git\cmd;C:\Program Files\GitHub CLI;
 Write-Host "[1/6] Preparing clean local build directory ..."
 if (Test-Path $BuildDir) { Remove-Item -Recurse -Force $BuildDir }
 New-Item -ItemType Directory -Force -Path $BuildDir | Out-Null
-Get-ChildItem -Path $ProjectSrc -Force | Where-Object { $_.Name -ne ".git" -and $_.Extension -ne ".apk" } | ForEach-Object {
+Get-ChildItem -Path $ProjectSrc -Force | Where-Object { $_.Name -ne ".git" -and $_.Extension -ne ".apk" -and $_.Extension -ne ".zip" -and $_.Name -notlike "naver-blog*" } | ForEach-Object {
     Copy-Item -Path $_.FullName -Destination $BuildDir -Recurse -Force
 }
 
@@ -123,7 +123,7 @@ if ($RepoExists) {
     Pop-Location
 }
 
-Get-ChildItem -Path $ProjectSrc -Force | Where-Object { $_.Name -ne ".git" -and $_.Extension -ne ".apk" } | ForEach-Object {
+Get-ChildItem -Path $ProjectSrc -Force | Where-Object { $_.Name -ne ".git" -and $_.Extension -ne ".apk" -and $_.Extension -ne ".zip" -and $_.Name -notlike "naver-blog*" } | ForEach-Object {
     Copy-Item -Path $_.FullName -Destination $GitStageDir -Recurse -Force
 }
 
@@ -156,12 +156,13 @@ try {
 
 Write-Host "[6/6] Publishing GitHub Release $Tag with APK asset ..."
 $ReleaseNotes = @"
-## 셔터음 무음 $Tag
+## 셔터음 무음 $Tag (완전 올인원 단독 앱!)
 
-- 헤더에 앱 아이콘 + 버전 표시 및 우측 상단 설정 아이콘 추가
-- 미니멀 개발자 정보 시트 (`@2026 Lebi_Cybereun`, 스레드, 네이버 블로그)
-- GitHub Releases 기반 원클릭 앱 업데이트 확인·APK 다운로드 및 설치 지원
-- 삼성 기본 카메라 + 카카오톡·인스타그램·QR 등 모든 앱 카메라 자동 무음 및 복원
+- **PC · 터미널 · 보조 앱(Shizuku) 완전 불필요!** 앱 내부에 무선 디버깅 페어링·자동 잠금 해제 엔진 탑재
+- **깔끔한 2탭 구성**: [1. 초기 설정] 탭에서 알림창 6자리 코드 입력만으로 최초 1회 잠금 해제 → [2. 셔터음 무음] 탭에서 버튼 한 번으로 바로 사용
+- 갤럭시 S24 · S25 · S26 · Z폴드/플립 전 기종 지원
+- 삼성 기본 카메라 + 카카오톡·인스타그램·QR 등 모든 앱 카메라 자동 무음 및 종료 시 벨소리 자동 복원
+- 미니멀 개발자 정보 시트 및 GitHub Releases 자동 업데이트 지원
 "@
 
 $NotesFile = Join-Path $env:LOCALAPPDATA "Temp\release-notes-$Tag.md"

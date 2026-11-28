@@ -11,8 +11,8 @@ android {
         applicationId = "com.shutter.mutes24"
         minSdk = 29
         targetSdk = 35
-        versionCode = 4
-        versionName = "2.2.0"
+        versionCode = 5
+        versionName = "3.0.0"
         buildConfigField("String", "GITHUB_OWNER", "\"cybereun\"")
         buildConfigField("String", "GITHUB_REPO", "\"galaxy-shutter-mute\"")
     }
@@ -60,6 +60,16 @@ android {
     buildFeatures {
         buildConfig = true
     }
+
+    packaging {
+        resources {
+            excludes += setOf(
+                "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+                "META-INF/LICENSE*",
+                "META-INF/NOTICE*"
+            )
+        }
+    }
 }
 
 dependencies {
@@ -67,4 +77,9 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.0")
+
+    // In-app Wireless Debugging (ADB TLS 1.3 + SPAKE2 pairing)
+    implementation("com.github.MuntashirAkon:libadb-android:3.1.1")
+    implementation("org.conscrypt:conscrypt-android:2.5.3")
+    implementation("org.bouncycastle:bcpkix-jdk15to18:1.81")
 }
