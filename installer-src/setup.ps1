@@ -1,14 +1,19 @@
 ﻿param(
     [ValidateSet("install", "restore")]
-    [string]$Mode = "install"
+    [string]$Mode = "install",
+    [switch]$CheckOnly
 )
 
 $ErrorActionPreference = "Continue"
+try { [Console]::InputEncoding = [System.Text.Encoding]::UTF8 } catch {}
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
+$OutputEncoding = [System.Text.Encoding]::UTF8
+try { $Host.UI.RawUI.WindowTitle = "갤럭시 셔터음 무음 — 원클릭 자동 설치기" } catch {}
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Adb = Join-Path $Root "tools\adb.exe"
 $Apk = Get-ChildItem -Path $Root -Filter "GalaxyShutterMute*.apk" | Select-Object -First 1 -ExpandProperty FullName
 
-Clear-Host
+try { Clear-Host } catch {}
 Write-Host "============================================================" -ForegroundColor Cyan
 if ($Mode -eq "install") {
     Write-Host "   갤럭시 셔터음 무음 — 원클릭 자동 설치기 (S24·S25·S26+)" -ForegroundColor Cyan
@@ -32,6 +37,10 @@ Write-Host " 연결 방식을 선택해 주세요:" -ForegroundColor White
 Write-Host "  [1] USB 케이블로 연결 (가장 간편 · 추천)" -ForegroundColor Green
 Write-Host "  [2] Wi-Fi 무선으로 연결 (USB 케이블 없을 때)" -ForegroundColor Yellow
 Write-Host ""
+if ($CheckOnly) {
+    Write-Host "SELF_CHECK_OK"
+    exit 0
+}
 $Choice = (Read-Host "번호 입력 후 엔터 (기본값 1)").Trim()
 if ([string]::IsNullOrWhiteSpace($Choice)) { $Choice = "1" }
 
